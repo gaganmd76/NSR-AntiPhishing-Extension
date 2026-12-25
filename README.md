@@ -1,20 +1,41 @@
-# NSR
+NSR
 
 **Real-time phishing detection in your browser.**
 
-NSR is a browser extension that analyzes web pages as they load and warns you before you fall for a phishing attempt. It checks the address, the page content, the redirect path and suspicious camera, microphone or location requests, then gives each page a **risk score from 0 to 100**. Everything runs locally in your browser: no accounts, no servers, and no URLs or page data ever leave your device.
-
+![Version](https://img.shields.io/badge/version-2.0-6f42c1)
 ![Chrome](https://img.shields.io/badge/Chrome-supported-green)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)
-![Brave and Edge](https://img.shields.io/badge/Brave%20%7C%20Edge-supported-green)
+![Brave and Edge](https://img.shields.io/badge/Brave%20%7C%20Edge-Chromium-blue)
 ![Firefox](https://img.shields.io/badge/Firefox-experimental-orange)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-red)
 
+NSR checks the address, page content, sign-in forms and redirects as you browse. It gives each page a **risk score from 0 to 100** and shows which findings contributed to the score. Analysis runs in your browser without an account or a remote scanning service.
 
-<img width="1897" height="1032" alt="Screenshot 2026-10-26 121942" src="https://github.com/user-attachments/assets/1648e741-0a54-489f-85ee-9d59e96694c2" />
-<img width="987" height="933" alt="image" src="https://github.com/user-attachments/assets/cbb62e77-5931-42c2-adf5-e53f38b0c3f0" />
-<img width="1911" height="1028" alt="Screenshot 2026-10-26 123240" src="https://github.com/user-attachments/assets/31d0c3a7-5f8d-4fbe-97b9-e20334a53f39" />
-<img width="1917" height="771" alt="Screenshot 2026-10-26 123513" src="https://github.com/user-attachments/assets/a59fe451-b116-4fc9-a117-ae0d774f6a49" />
+[Install NSR](#installation) · [How to use NSR](#how-to-use) · [Screenshots](#screenshots)
+
+## Screenshots
+
+<!-- Add your 2.0 screenshots here. Drag images into GitHub's README editor
+or save them in docs/images/ and move the matching lines below outside this comment.
+
+![NSR 2.0 risk score and findings](docs/images/popup.png)
+![Warning banner on a local test page](docs/images/warning.png)
+![Checking a link in the popup](docs/images/url-tester.png)
+![Sensitivity and trusted sites](docs/images/settings.png)
+-->
+
+<details>
+<summary>View four screenshots from an earlier version</summary>
+
+![NSR preview 1 from an earlier version](https://github.com/user-attachments/assets/1648e741-0a54-489f-85ee-9d59e96694c2)
+
+![NSR preview 2 from an earlier version](https://github.com/user-attachments/assets/cbb62e77-5931-42c2-adf5-e53f38b0c3f0)
+
+![NSR preview 3 from an earlier version](https://github.com/user-attachments/assets/31d0c3a7-5f8d-4fbe-97b9-e20334a53f39)
+
+![NSR preview 4 from an earlier version](https://github.com/user-attachments/assets/a59fe451-b116-4fc9-a117-ae0d774f6a49)
+
+</details>
 
 ---
 
@@ -41,49 +62,49 @@ NSR is a browser extension that analyzes web pages as they load and warns you be
 ## Features
 
 - **Risk score (0 to 100)** for every page, with the exact reasons listed
-- **Toolbar badge:** no badge = safe, `!` = suspicious, `!!` = dangerous
-- **Warning banner** on dangerous pages, built in a Shadow DOM so the page cannot hide or tamper with it
+- **Toolbar badge:** no badge = below the warning threshold, `!` = suspicious, `!!` = dangerous
+- **Warning banner** on dangerous pages, with Shadow DOM to isolate its styles
 - **Glass-style popup** with the score, category breakdown, findings and redirect chain
 - **URL tester:** check any address without visiting it
-- **Camera, microphone and location watch:** flags pages that ask for these the moment they load, without any click
-- **Tunnel-host detection:** flags pages hosted on temporary tunnel services such as trycloudflare.com and ngrok
 - **Settings:** sensitivity (low, medium, high), banner on or off, trusted sites, custom brands
-- **Late-loading form detection:** pages that add a login form after loading are rescanned for 30 seconds
-- **100% local:** no tracking, no external requests
+- **Late-loading form detection:** pages that add a login form after loading are rescanned
 
 ---
 
 ## What it detects
 
-| Category | Examples |
+| Signal | Examples |
 |---|---|
-| **Lookalike domains** | `paypa1.com`, `paypall.com`, `paypal-secure-login.xyz`, `paypal.com.evil.net`, punycode (`xn--`) homographs |
-| **Suspicious URLs** | raw IP addresses, the `@` trick, too many subdomains, risky TLDs, very long URLs, phishing keywords, missing HTTPS, temporary tunnel hosting (`trycloudflare.com`, ngrok and similar) |
-| **Credential forms** | password forms posting to another domain, a raw IP or plain HTTP; logins handled only by JavaScript; many hidden fields |
-| **Camera, microphone and location grabs** | pages that request the camera, microphone or location automatically on load, with no click, a common trick on pages disguised as greetings, offers or games |
-| **Page content** | hidden iframes, pressure language ("your account will be suspended"), a title naming a brand that does not match the domain, obfuscated scripts |
-| **Redirects** | long chains, hops across many domains, URL shorteners, HTTPS to HTTP downgrades, redirects to raw IPs, open-redirect patterns |
+| **Lookalike domains** | `paypa1.com`, `paypall.com`, `paypal-secure-login.xyz`, `paypal.com.evil.net`, punycode homographs |
+| **Suspicious URLs** | raw IP addresses, `@` tricks, too many subdomains, risky TLDs, very long URLs |
+| **Credential forms** | password forms posting to another domain, raw IPs or plain HTTP; JavaScript-only logins |
+| **Page content** | hidden iframes, pressure language ("your account will be suspended"), brand names in the title that don't match the domain, obfuscated scripts |
+| **Redirects** | long chains, hops across many domains, URL shorteners, HTTPS to HTTP downgrades, open-redirect patterns |
 
 ---
 
 ## Installation
 
-NSR is not on a browser store yet, so you load it manually (about one minute).
+### Download NSR
 
-### Chrome, Brave, Edge and other Chromium browsers
+Open the [GitHub repository](https://github.com/gaganmd76/NSR-AntiPhishing-Extension), select **Code → Download ZIP** and extract the archive. Alternatively, run these commands in a terminal.
 
-1. Download the code:
-   ```bash
-   git clone https://github.com/gaganmd76/NSR-AntiPhishing-Extension.git
-   ```
-   Or click **Code, then Download ZIP** on GitHub and unzip it.
-2. Open the extensions page:
-   - Chrome: `chrome://extensions`
-   - Brave: `brave://extensions`
-   - Edge: `edge://extensions`
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the folder that contains `manifest.json`.
-5. Click the puzzle-piece icon in the toolbar and **pin NSR**.
+```bash
+git clone https://github.com/gaganmd76/NSR-AntiPhishing-Extension.git
+cd NSR-AntiPhishing-Extension
+```
+
+Find the project folder containing `manifest.json` and `build.py`. Follow the instructions for your browser below.
+
+### Chrome, Brave and Edge
+
+1. Enter the address for your browser in the address bar and press **Enter**.
+   - **Chrome** — `chrome://extensions`
+   - **Brave** — `brave://extensions`
+   - **Edge** — `edge://extensions`
+2. Turn on **Developer mode**.
+3. Select **Load unpacked** and choose the **folder** containing `manifest.json`.
+4. Open the browser's **Extensions** menu and pin NSR to the toolbar.
 
 ### Firefox (experimental)
 
@@ -97,7 +118,7 @@ NSR is not on a browser store yet, so you load it manually (about one minute).
 
 Temporary Firefox add-ons are removed when Firefox restarts.
 
-> After installing or reloading the extension, **refresh any tabs that were already open**. Tabs opened earlier keep the old scripts.
+> After installing or reloading the extension, **refresh any tabs that were already open**. Open a regular web page and click the NSR icon to check that a score appears.
 
 ---
 
@@ -105,18 +126,17 @@ Temporary Firefox add-ons are removed when Firefox restarts.
 
 1. **Browse normally.** NSR checks each page automatically.
 2. **Read the badge:**
-   - no badge: nothing suspicious found
+   - no badge: the score is below the warning threshold
    - yellow `!`: suspicious, be careful
    - red `!!`: likely phishing, do not enter any information
 3. **Click the NSR icon** to see the score, the category breakdown, every finding and the redirect chain.
 4. **On a dangerous page,** a red banner appears:
    - **Leave this page** takes you to a blank page
    - **Details** shows why the page was flagged
-   - **I trust this site** adds it to your trusted list (use only if you are sure)
+   - **I trust this site** adds it to your trusted list (verify the domain independently first)
    - **×** hides the banner for this visit
-5. **If a page asks for your camera, microphone or location on its own,** click **Block** in the browser's permission prompt. NSR flags the attempt but cannot block the prompt itself.
-6. **Test a link safely:** type any address into the "Test any URL" box in the popup. Nothing is visited, it only analyzes the text.
-7. **Open Settings** (the ⚙️ button in the popup) to:
+5. **Test a link safely:** type any address into the "Test any URL" box in the popup. NSR checks the address text without opening the link. This test cannot inspect forms, page content or live redirects.
+6. **Open Settings** (the ⚙️ button in the popup) to:
    - change **sensitivity** (Low = fewer warnings, High = more warnings and more false alarms)
    - turn the **banner** on or off (the badge always stays)
    - manage **trusted sites**
@@ -126,17 +146,12 @@ Temporary Firefox add-ons are removed when Firefox restarts.
 
 ## How it works
 
-1. The **background service worker** (`background.js`) records each tab's redirect chain and keeps its state in `chrome.storage.session`, because Manifest V3 workers can shut down at any time.
-2. A small **page-world script** (`inject.js`) runs at the start of every page load. It notices when the page calls the camera, microphone or location APIs and records whether the user had just clicked or pressed a key. It never touches the camera data itself.
-3. The **content script** (`content.js`) scans the page's DOM for forms, iframes, text, titles and scripts, reads the sensor-request notes from `inject.js`, then sends its findings to the background worker.
-4. The **scoring engine** (`lib/scoring.js`) merges URL, page and redirect findings. It removes duplicates, caps each category, adds bonuses for dangerous combinations, and lowers the score for official brand domains.
-5. The score becomes a **verdict** based on your sensitivity setting, the badge is updated, and the banner is shown if the page is dangerous.
+1. **Track redirects.** `background.js` uses `webNavigation` and `webRequest` to record each tab's redirect chain. It keeps the results in `chrome.storage.session` so they survive service worker shutdowns.
+2. **Scan the page.** `content.js` checks forms, frames, titles, text and scripts, then sends its findings to the background process.
+3. **Calculate the score.** `lib/scoring.js` combines URL, page and redirect findings. It caps points per category, adds points for dangerous combinations and lowers scores for official brand domains.
+4. **Display the verdict.** The background process updates the badge. The content script displays the banner for dangerous pages when enabled.
 
-| Sensitivity | Suspicious from | Dangerous from |
-|---|---|---|
-| Low | 35 | 70 |
-| Medium (default) | 25 | 60 |
-| High | 18 | 45 |
+The score measures the strength of the warning signs. A score of 70 does not mean a 70% probability of phishing.
 
 ---
 
@@ -144,33 +159,28 @@ Temporary Firefox add-ons are removed when Firefox restarts.
 
 | Area | Technology |
 |---|---|
-| Languages | JavaScript (ES modules), HTML, CSS, JSON |
-| Platform | Chrome Extension **Manifest V3** (service worker), Firefox Manifest V3 build |
-| Extension APIs | `tabs`, `webNavigation`, `webRequest`, `storage` (session and sync), `action`, `runtime` messaging, options page, content scripts in the `MAIN` world |
-| Web APIs | DOM, `URL`, `MutationObserver`, Shadow DOM, `getComputedStyle`, `getUserMedia`, Geolocation, `navigator.userActivation` |
-| Algorithms | Levenshtein edit distance, character-substitution normalization, weighted heuristic scoring |
-| Tooling | VS Code, Chrome DevTools, GitHub Copilot, Python (local test server and build script), Git |
-
-No frameworks, no npm packages, no build step needed to run it.
+| Interface | JavaScript, HTML, CSS and Shadow DOM |
+| Browser platform | Manifest V3 with a Chrome service worker and Firefox background scripts |
+| Detection | DOM inspection, URL parsing, Levenshtein edit distance and weighted scoring |
+| Packaging | Python 3 for `build.py` |
 
 ---
 
 ## Project structure
 
 ```
-manifest.json            Chrome and Chromium manifest (MV3, service worker)
+manifest.json            Chrome manifest (MV3, service worker)
 manifest.firefox.json    Firefox manifest (MV3, background scripts)
 background.js            Redirect tracking, scoring, toolbar badge
 content.js               Page scanner and warning banner
-inject.js                Page-world script that watches camera, microphone and location requests
-popup.html / .css / .js  Toolbar popup
-options.html / .css / .js  Settings page
+popup.*                  Toolbar popup
+options.*                Settings page
 banner.css               Banner styles (loaded inside a Shadow DOM)
 icons/                   Extension icons
 lib/
   brands.js              Commonly impersonated brands
   levenshtein.js         Edit distance for typo detection
-  urlAnalyzer.js         URL, domain and tunnel-host heuristics
+  urlAnalyzer.js         URL and domain heuristics
   redirectAnalyzer.js    Redirect chain heuristics
   scoring.js             Combines all signals into one score
   settings.js            Reads user settings from storage
@@ -181,55 +191,49 @@ build.py                 Packages Chrome and Firefox builds
 
 ## Permissions and privacy
 
-NSR collects **no data** and makes **no network requests**. All analysis happens on your device. Your settings are stored in your browser's own storage (`chrome.storage`).
+NSR analyzes URLs and page content locally. It does not send URLs to an external scanning service. The browser stores settings and temporary tab data.
 
-| Permission | Why it is needed |
+| Access | Purpose |
 |---|---|
-| `tabs`, `activeTab` | Read the current tab's address for analysis and for the popup |
-| `webNavigation`, `webRequest` | Observe redirects to build the redirect chain (NSR only observes, it never blocks or changes requests) |
-| `storage` | Save your settings and the per-tab redirect results |
-| Access to `http://*/*` and `https://*/*` | Scan the forms and content of the pages you visit, which is the core feature |
-| Script running inside pages (`inject.js`) | Notice when a page requests the camera, microphone or location. It records only that a request happened and whether you clicked first, never any camera, microphone or location data |
+| Tab information | Read the current address and show the tab's results in the popup. |
+| `webNavigation` and `webRequest` | Observe navigation and redirects. |
+| `storage` | Save preferences and keep redirect information for each tab. |
+| Site access | Inspect forms and page content and display warnings. |
 
 ---
 
 ## Testing safely
 
-**Never test against real phishing sites.** Use local test pages served from your own computer (for example a fake login page and a redirect chain served with `python redirect_server.py`). The fake forms point to reserved documentation addresses, so nothing real is contacted. Never type real passwords into any test page.
+1. Enter `https://login.example.com@account.example.org/` in **Test any URL**. Look for a finding about the `@` character. The host is `account.example.org`.
+2. For page and redirect checks, use local test pages. If your checkout includes `redirect_server.py`, run the following command from its folder.
 
-For the camera check, use a harmless local page that only asks for permission and never records or sends anything. Click **Block** when the browser asks.
+   ```bash
+   python redirect_server.py
+   ```
+
+3. Open the local test address shown by the server. Inspect the popup's findings and redirect chain.
+4. Press **Ctrl+C** in the terminal to stop the server.
+
+**Never visit live phishing sites to test NSR or enter real credentials into a test form.**
 
 ---
 
 ## Advantages
 
-- **Private by design:** everything runs locally, nothing is uploaded
-- **Explainable:** every warning lists the exact reasons and points behind it
-- **Real-time:** checks happen as pages load, before you type anything
-- **Catches new sites:** heuristics do not need a database of known bad URLs
-- **Beyond passwords:** also notices pages that try to grab your camera, microphone or location
-- **Multi-signal:** URL, forms, page content, sensor requests and redirects are combined, which reduces false alarms
-- **Customizable:** sensitivity, trusted sites and your own brands
-- **Tamper-resistant banner:** Shadow DOM stops page CSS and scripts from hiding it
-- **Lightweight:** plain JavaScript, no dependencies, no account needed
-- **Works across browsers:** Chrome, Brave and Edge directly, Firefox through a separate build
+- Local analysis keeps browsing URLs out of remote scanning services.
+- The findings explain which signals contributed to a warning.
+- Pattern checks can flag unfamiliar domains without waiting for a blocklist update.
+- Custom brands let you extend coverage to organizations you use.
 
 ---
 
 ## Disadvantages and limitations
 
-- **Heuristics only:** there is no threat-intelligence feed (such as Google Safe Browsing or PhishTank), so a new attack that avoids these patterns can be missed
-- **Detects, but cannot block, permission prompts:** NSR flags an automatic camera, microphone or location request, but the browser's own prompt still appears and you must click **Block**
-- **False positives:** legitimate sign-in or payment flows that post to other domains may score as suspicious (use "I trust this site")
-- **Developers using tunnels:** pages hosted on ngrok, trycloudflare.com and similar services are flagged by design, so developers should trust their own tunnel addresses
-- **Focused coverage:** detection centers on credential theft and automatic camera, microphone and location requests, so other kinds of attack may be missed
-- **Small built-in brand list:** you can add your own brands in Settings, but coverage is limited
-- **Limited homograph detection:** covers punycode domains, not every Unicode lookalike trick
-- **No visual checks:** it does not compare logos or page appearance
-- **Manual installation:** not on a browser store yet
-- **Firefox support is experimental** and needs more testing
-- **No automated tests yet**
-- **Not a replacement for care:** a clean result is not a guarantee that a site is safe
+- NSR uses heuristics without a live threat feed. A phishing page can escape detection.
+- Legitimate single sign-on and payment flows can trigger cross-domain form warnings.
+- The built-in brand list is limited. Punycode checks cover only some Unicode lookalikes.
+- Firefox requires a separate build and temporary installation.
+- A low score does not guarantee that a page is safe.
 
 ---
 
@@ -237,7 +241,8 @@ For the camera check, use a harmless local page that only asks for permission an
 
 **Copyright © 2026 NSR.GaganMD. All rights reserved.**
 
-This repository is published so that people can **view and learn from** the code. The following rules apply:
+This repository is published so that people can **view and learn from** the code.
+The following rules apply:
 
 1. **No copying, modification or redistribution.** You may not copy, modify, merge, republish, sell, sublicense or distribute this code, in whole or in part, without written permission from the author.
 2. **No derivative works.** You may not build products, extensions or services based on this code without permission.
@@ -254,7 +259,7 @@ To request permission for any other use, contact: **gaganmd218@gmail.com**
 This is a personal project and the code is **not open for direct editing**.
 
 - Only the repository owner can change the code.
-- Bug reports and suggestions are welcome through **GitHub Issues**.
+- Bug reports and suggestions are welcome through [GitHub Issues](https://github.com/gaganmd76/NSR-AntiPhishing-Extension/issues).
 - Pull requests are reviewed by the owner and may be declined. Submitting one does not grant any rights to the code.
 
 ---
@@ -267,11 +272,7 @@ NSR is an educational project and a heuristic tool. It can miss real phishing si
 
 ## Roadmap
 
-- [x] Camera, microphone and location request detection
-- [x] Temporary tunnel-host detection
-- [ ] Opt-in Safe Browsing or PhishTank lookups
-- [ ] Larger brand list loaded from a bundled JSON file
-- [ ] Logo and visual similarity checks
-- [ ] Unit tests for the analyzers
-- [ ] More thorough Firefox testing
-- [ ] Chrome Web Store release
+- [ ] Offer optional Safe Browsing or PhishTank lookups and explain the privacy trade-offs.
+- [ ] Expand the brand list using a bundled JSON file.
+- [ ] Add logo and visual similarity checks.
+- [ ] Add unit tests for the analyzers.
