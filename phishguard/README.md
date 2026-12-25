@@ -94,6 +94,17 @@ nothing real is contacted.
 - Logo and visual similarity checks
 - Unit tests for the analyzers
 
-## License
+## License and usage rules
 
-MIT
+**Copyright © 2026 NSR.GaganMD. All rights reserved.**
+
+This repository is published so that people can **view and learn from** the code.
+The following rules apply:
+
+1. **No copying, modification or redistribution.** You may not copy, modify, merge, republish, sell, sublicense or distribute this code, in whole or in part, without written permission from the author.
+2. **No derivative works.** You may not build products, extensions or services based on this code without permission.
+3. **Personal evaluation is allowed.** You may download and run the extension on your own devices to evaluate it.
+4. **Attribution.** Any permitted use must credit the original author and link to this repository.
+5. **No warranty.** The software is provided "as is", without warranty of any kind. The author is not liable for any damage or loss arising from its use.
+
+To request permission for any other use, contact: **gaganmd218@gmail.com**
