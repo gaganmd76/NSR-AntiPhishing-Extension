@@ -14,8 +14,8 @@ NSR checks the address, page content, sign-in forms and redirects as you browse.
 [Install NSR](#installation) · [How to use NSR](#how-to-use) · [Screenshots](#screenshots)
 
 ## Screenshots
-<img width="1917" height="933" alt="image" src="https://github.com/user-attachments/assets/d5d1916d-631c-41a4-b47e-d0df877ecf7e" />
-<img width="1917" height="933" alt="Screenshot 2026-12-25 222144" src="https://github.com/user-attachments/assets/f21fe305-3704-441c-87fd-ff8961ac04a3" />
+<<img width="1917" height="933" alt="Screenshot 2026-12-25 222144" src="https://github.com/user-attachments/assets/f21fe305-3704-441c-87fd-ff8961ac04a3" />
+img width="1917" height="933" alt="image" src="https://github.com/user-attachments/assets/d5d1916d-631c-41a4-b47e-d0df877ecf7e" />
 
 <!-- Add your 2.0 screenshots here. Drag images into GitHub's README editor
 or save them in docs/images/ and move the matching lines below outside this comment.
